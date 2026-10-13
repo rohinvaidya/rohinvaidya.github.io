@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Case study: Terrapin Events Management System, a serverless, event-driven event platform on AWS using AppSync, Lambda, DynamoDB, and EventBridge.">
+    <meta name="author" content="Rohin Vaidya">
+    <link rel="canonical" href="https://rohinvaidya.github.io/case-study-terrapin.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Rohin Vaidya">
+    <meta property="og:title" content="Case Study: Terrapin Events Management System">
+    <meta property="og:description" content="A serverless, event-driven event platform on AWS: AppSync GraphQL, Lambda microservices, single-table DynamoDB, CQRS, and EventBridge.">
+    <meta property="og:url" content="https://rohinvaidya.github.io/case-study-terrapin.html">
+    <meta property="og:image" content="https://rohinvaidya.github.io/web/images/projects/terrapin.svg">
+    <meta name="twitter:card" content="summary">
+    <script>if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light-mode');</script>
+    <title>Rohin Vaidya | Terrapin Case Study</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon -->
+    <link rel="icon" href="web/images/app/rv-branding.png" type="image/x-icon">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">Rohin Vaidya</a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="skills.html" class="nav-link">Skills</a></li>
+                <li><a href="experience.html" class="nav-link">Experience</a></li>
+                <li><a href="education.html" class="nav-link">Education</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle light mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Case Study -->
+    <section class="case-study">
+        <div class="container case-container">
+            <a href="projects.html" class="back-link"><i class="fas fa-arrow-left"></i> All projects</a>
+
+            <h1 class="case-title">Terrapin Events Management System</h1>
+            <p class="case-lead">
+                A serverless, event-driven platform for discovering and registering for events across the
+                University of Maryland community, built entirely on AWS.
+            </p>
+
+            <div class="project-tags case-tags">
+                <span class="project-tag">AWS Lambda</span>
+                <span class="project-tag">AppSync</span>
+                <span class="project-tag">GraphQL</span>
+                <span class="project-tag">DynamoDB</span>
+                <span class="project-tag">EventBridge</span>
+                <span class="project-tag">Cognito</span>
+                <span class="project-tag">Next.js</span>
+                <span class="project-tag">TypeScript</span>
+                <span class="project-tag">Serverless Framework</span>
+                <span class="project-tag">GitHub Actions</span>
+            </div>
+
+            <div class="case-actions">
+                <a href="https://github.com/shantanu-gonade/terrapin-events" target="_blank" rel="noopener" class="btn btn-primary">
+                    <i class="fab fa-github"></i> View the code
+                </a>
+            </div>
+
+            <img src="web/images/projects/terrapin.svg" alt="Terrapin architecture overview: Next.js, AppSync, Lambda microservices, EventBridge, and a DynamoDB single-table design with CQRS" class="case-hero">
+
+            <h2>Overview</h2>
+            <p>
+                Terrapin gives students one place to find events, register in a click, and move off a waitlist
+                automatically when a spot opens. Organizers manage their events and admins get oversight tools.
+                Because event traffic is bursty, the platform is serverless-first: it auto-scales with demand and
+                is pay-per-use when idle.
+            </p>
+
+            <h2>What it does</h2>
+            <ul class="case-list">
+                <li>Full-text event search with filters, plus month, week, day, and agenda calendar views</li>
+                <li>One-click registration with QR code tickets</li>
+                <li>Waitlist with automatic promotion and a time-bound acceptance window</li>
+                <li>Email and in-app notifications with delivery tracking</li>
+                <li>Cognito authentication with MFA support</li>
+                <li>Student, Organizer, and Admin roles, with an analytics dashboard</li>
+            </ul>
+
+            <h2>Architecture</h2>
+            <ol class="case-steps">
+                <li>
+                    <strong>Client.</strong> A Next.js frontend, served from S3 and CloudFront, sends GraphQL queries and
+                    mutations to AppSync. Users authenticate through Cognito.
+                </li>
+                <li>
+                    <strong>API and compute.</strong> AppSync resolves each operation to a TypeScript Lambda function on Node.js 20.
+                    Functions are grouped into domain services for events, registrations, search, notifications, admin, auth, and users,
+                    and deployed with the Serverless Framework. Together they come to more than 40 Lambda functions.
+                </li>
+                <li>
+                    <strong>Write path.</strong> Mutations write to a single DynamoDB table and then publish a domain event to EventBridge.
+                </li>
+                <li>
+                    <strong>Event consumers.</strong> Other services react to those events instead of being called directly. The
+                    notification service sends email through SES and creates in-app notifications, and waitlist promotion
+                    happens automatically.
+                </li>
+                <li>
+                    <strong>Read path.</strong> Queries go through AppSync and Lambda to DynamoDB.
+                </li>
+            </ol>
+
+            <h2>Key design choices</h2>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h3>CQRS</h3>
+                    <p>Reads and writes take separate paths, so each can be shaped and scaled for its own workload.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> more moving parts, and reads can briefly lag writes.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Events over direct calls</h3>
+                    <p>Services publish events to EventBridge and subscribe to what they need. Adding a consumer doesn't change the producer.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> flows are asynchronous, so failures need retries and visibility.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Single-table DynamoDB</h3>
+                    <p>All entities live in one table with four global secondary indexes, so each access pattern is a single query with no joins.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> access patterns must be designed up front, and changing them later is costly.</p>
+                </div>
+            </div>
+
+            <h2>Example flow: waitlist promotion</h2>
+            <p>
+                When a registered attendee cancels, the next person on the waitlist is promoted automatically and given
+                a 24-hour window to accept. Queue position is tracked, and an SQS-based retry mechanism handles
+                failed promotions. The promoted user is then notified by email and in-app through the notification
+                service.
+            </p>
+
+            <h2>Quality and delivery</h2>
+            <ul class="case-list">
+                <li><strong>Infrastructure as code:</strong> the whole backend is defined and deployed through the Serverless Framework.</li>
+                <li><strong>CI/CD:</strong> GitHub Actions, with separate dev and prod deployment stages.</li>
+                <li><strong>Testing:</strong> Jest for backend unit and integration tests, React Testing Library for components, and Playwright for end-to-end and visual tests.</li>
+                <li><strong>Observability:</strong> CloudWatch for logs and metrics across the Lambda functions.</li>
+                <li><strong>Documented targets:</strong> the repository states targets of API responses under 500 ms (p95), page loads under 2 s (p95), and 99.9% uptime.</li>
+            </ul>
+
+            <h2>Stack</h2>
+            <div class="case-stack">
+                <div><h4>Backend</h4><p>Node.js 20, TypeScript, Lambda, AppSync (GraphQL), DynamoDB, EventBridge, SQS, SES, Cognito</p></div>
+                <div><h4>Frontend</h4><p>Next.js 14, TypeScript, Tailwind CSS, shadcn/ui, AWS Amplify client, React Hook Form, Zod</p></div>
+                <div><h4>DevOps</h4><p>Serverless Framework, GitHub Actions, CloudWatch, S3 and CloudFront hosting</p></div>
+            </div>
+
+            <div class="case-actions case-footer-actions">
+                <a href="https://github.com/shantanu-gonade/terrapin-events" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fab fa-github"></i> Source on GitHub
+                </a>
+                <a href="projects.html" class="btn btn-secondary">
+                    More projects <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Rohin Vaidya. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/rohin-vaidya/" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/rohinvaidya" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:rohin.vaidya@gmail.com" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

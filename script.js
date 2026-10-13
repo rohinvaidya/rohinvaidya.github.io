@@ -192,8 +192,10 @@ document.querySelectorAll('.project-card').forEach(card => {
 
         const a = document.createElement('a');
         a.href = link.href;
-        a.target = '_blank';
-        a.rel = 'noopener';
+        if (link.target === '_blank') {
+            a.target = '_blank';
+            a.rel = 'noopener';
+        }
         a.innerHTML = `<i class="${iconClass}"></i> ${label}`;
         row.appendChild(a);
     });
@@ -201,6 +203,34 @@ document.querySelectorAll('.project-card').forEach(card => {
     const content = card.querySelector('.project-content');
     if (content) content.appendChild(row);
 });
+
+// Project category filter chips (projects page)
+const filterChips = document.querySelectorAll('.filter-chip');
+if (filterChips.length) {
+    const cards = document.querySelectorAll('.project-grid .project-card, .projects-grid .project-card');
+
+    filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const filter = chip.dataset.filter;
+
+            filterChips.forEach(c => {
+                const isActive = c === chip;
+                c.classList.toggle('active', isActive);
+                c.setAttribute('aria-pressed', String(isActive));
+            });
+
+            cards.forEach(card => {
+                const categories = (card.dataset.category || '').split(' ');
+                const show = filter === 'all' || categories.includes(filter);
+                card.style.display = show ? '' : 'none';
+                if (show) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'scale(1)';
+                }
+            });
+        });
+    });
+}
 
 // Animate project cards
 const projectCards = document.querySelectorAll('.project-card');

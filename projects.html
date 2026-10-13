@@ -63,10 +63,17 @@
     <section id="projects" class="projects">
         <div class="container">
             <h2 class="section-title">Featured Projects</h2>
+            <div class="filter-bar" role="group" aria-label="Filter projects by category">
+                <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-chip" data-filter="cloud" aria-pressed="false">Cloud &amp; Backend</button>
+                <button type="button" class="filter-chip" data-filter="ai" aria-pressed="false">AI</button>
+                <button type="button" class="filter-chip" data-filter="fullstack" aria-pressed="false">Full-Stack &amp; Mobile</button>
+                <button type="button" class="filter-chip" data-filter="data" aria-pressed="false">Data</button>
+            </div>
             <div class="projects-grid">
 
                 <!-- WarRoom AI -->
-                <div class="project-card">
+                <div class="project-card" data-category="ai fullstack">
                     <div class="project-image">
                         <img src="web/images/projects/warroom-ai.svg" alt="WarRoom AI">
                         <div class="project-overlay">
@@ -94,7 +101,7 @@
                 </div>
 
                 <!-- AgenticTerps -->
-                <div class="project-card">
+                <div class="project-card" data-category="cloud ai">
                     <div class="project-image">
                         <img src="web/images/projects/agenticterps.svg" alt="AgenticTerps">
                         <div class="project-overlay">
@@ -123,10 +130,13 @@
                 </div>
 
                 <!-- Terrapin Events Management System -->
-                <div class="project-card">
+                <div class="project-card" data-category="cloud">
                     <div class="project-image">
                         <img src="web/images/projects/terrapin.svg" alt="Terrapin Events Management System">
                         <div class="project-overlay">
+                            <a href="case-study-terrapin.html" class="project-link" title="Case Study">
+                                <i class="fas fa-book-open"></i>
+                            </a>
                             <a href="https://github.com/shantanu-gonade/terrapin-events" target="_blank" class="project-link" title="GitHub">
                                 <i class="fas fa-code"></i>
                             </a>
@@ -134,24 +144,25 @@
                     </div>
                     <div class="project-content">
                         <h3>Terrapin Events Management System</h3>
-                        <p>Serverless, event-driven event-management platform on AWS: five Lambda microservices behind an AppSync GraphQL API, with DynamoDB single-table design and EventBridge. Applies CQRS, event sourcing, and idempotent exactly-once message handling, with sub-100ms API response times and auto-scaling under variable load.</p>
+                        <p>Serverless event-management platform for the University of Maryland community on AWS: 40+ Lambda functions across seven domain services (events, registrations, search, notifications, admin, auth, users) behind an AppSync GraphQL API, with a single-table DynamoDB design and EventBridge between services. Uses CQRS, with waitlist auto-promotion, QR-code tickets, and email and in-app notifications.</p>
                         <div class="project-tags">
                             <span class="project-tag">AWS Lambda</span>
                             <span class="project-tag">AppSync</span>
                             <span class="project-tag">GraphQL</span>
                             <span class="project-tag">DynamoDB</span>
                             <span class="project-tag">EventBridge</span>
+                            <span class="project-tag">Cognito</span>
+                            <span class="project-tag">TypeScript</span>
                             <span class="project-tag">Next.js</span>
-                            <span class="project-tag">Node.js</span>
-                            <span class="project-tag">GitHub Actions</span>
+                            <span class="project-tag">Serverless Framework</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Trashlator -->
-                <div class="project-card">
+                <div class="project-card" data-category="ai fullstack">
                     <div class="project-image">
-                        <img src="web/images/projects/trashlator.png" alt="Trashlator — Voice Agent Platform">
+                        <img src="web/images/projects/trashlator.webp" alt="Trashlator — Voice Agent Platform">
                         <div class="project-overlay">
                             <a href="https://github.com/rohinvaidya/trash-talk-translator" target="_blank" class="project-link" title="GitHub">
                                 <i class="fas fa-code"></i>
@@ -174,9 +185,9 @@
                 </div>
 
                 <!-- CampusAI -->
-                <div class="project-card">
+                <div class="project-card" data-category="ai fullstack">
                     <div class="project-image project-image--placeholder">
-                        <img src="web/images/projects/campus-ai.png" alt="CampusAI">
+                        <img src="web/images/projects/campus-ai.webp" alt="CampusAI">
                         <div class="project-overlay">
                             <a href="https://apps.apple.com/us/app/campus-ai-college-assistant/id6751604501" target="_blank" class="project-link">
                                 <i class="fab fa-apple"></i>
@@ -196,7 +207,7 @@
                 </div>
 
                 <!-- TaskFlow - AI Task Manager -->
-                <div class="project-card">
+                <div class="project-card" data-category="cloud ai fullstack">
                     <div class="project-image">
                         <img src="web/images/projects/taskflow.svg" alt="AI-Powered Task Manager">
                         <div class="project-overlay">
@@ -221,7 +232,7 @@
                 </div>
 
                 <!-- Cloud E-Commerce Platform -->
-                <div class="project-card">
+                <div class="project-card" data-category="cloud">
                     <div class="project-image">
                         <img src="web/images/projects/ecommerce.svg" alt="Cloud E-Commerce Platform">
                         <div class="project-overlay">
@@ -246,7 +257,7 @@
                 </div>
 
                 <!-- KeywordGenAI -->
-                <div class="project-card">
+                <div class="project-card" data-category="ai">
                     <div class="project-image project-image--logo">
                         <img src="web/images/projects/openai-new-logo.png" alt="AI Blog Post Generator">
                         <div class="project-overlay">
@@ -267,7 +278,7 @@
                 </div>
 
                 <!-- Reddit Sentiment Analysis -->
-                <div class="project-card">
+                <div class="project-card" data-category="data ai">
                     <div class="project-image project-image--logo">
                         <img src="web/images/projects/reddit.png" alt="Reddit Sentiment Analysis">
                         <div class="project-overlay">
@@ -291,7 +302,7 @@
                 </div>
 
                 <!-- Enterprise Web Applications -->
-                <div class="project-card">
+                <div class="project-card" data-category="cloud">
                     <div class="project-image project-image--logo">
                         <img src="web/images/projects/java.png" alt="Full-Stack Solutions">
                     </div>
