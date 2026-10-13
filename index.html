@@ -85,7 +85,7 @@
                 </div>
                 <div class="hero-image">
                     <div class="image-container">
-                        <img src="web/images/photos/profile-picture.png" alt="Rohin Vaidya" class="profile-img">
+                        <img src="web/images/photos/rohin-suit.jpeg" alt="Rohin Vaidya" class="profile-img">
                     </div>
                 </div>
             </div>
@@ -94,6 +94,30 @@
             <a href="#about">
                 <i class="fas fa-chevron-down"></i>
             </a>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="stats" aria-label="Highlights">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">3+</span>
+                    <span class="stat-label">Years in production<br>backend engineering</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500k+</span>
+                    <span class="stat-label">Monthly SWIFT transactions<br>on services I maintained</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime on event-driven<br>payments middleware</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">&lt;100ms</span>
+                    <span class="stat-label">API response times on<br>serverless AWS platform</span>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -135,11 +159,94 @@
                             <i class="fas fa-map-marker-alt"></i>
                             <div>
                                 <h4>Location</h4>
-                                <p>College Park, Maryland<br>United States</p>
+                                <p>Akron, Ohio<br>United States</p>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="featured" class="projects featured">
+        <div class="container">
+            <h2 class="section-title">Featured Work</h2>
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="web/images/projects/terrapin.svg" alt="Terrapin Events Management System">
+                        <div class="project-overlay">
+                            <a href="https://github.com/shantanu-gonade/terrapin-events" target="_blank" class="project-link" title="GitHub">
+                                <i class="fas fa-code"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Terrapin Events Management System</h3>
+                        <p>Serverless, event-driven platform on AWS: five Lambda microservices behind AppSync GraphQL, DynamoDB single-table design, CQRS and event sourcing, with sub-100ms API responses.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">AWS Lambda</span>
+                            <span class="project-tag">AppSync</span>
+                            <span class="project-tag">DynamoDB</span>
+                            <span class="project-tag">EventBridge</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="web/images/projects/warroom-ai.svg" alt="WarRoom AI">
+                        <div class="project-overlay">
+                            <a href="https://warroom-ai.app.space/" target="_blank" class="project-link" title="Live Site">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                            <a href="https://github.com/rohinvaidya/warroom-ai" target="_blank" class="project-link" title="GitHub">
+                                <i class="fas fa-code"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>WarRoom AI</h3>
+                        <p>Private war rooms where evidence is captured in real time and a durable AI investigation produces sourced hypotheses, next steps, and a spoken briefing.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">TypeScript</span>
+                            <span class="project-tag">Claude AI</span>
+                            <span class="project-tag">ElevenLabs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image project-image--logo">
+                        <div style="display:flex;align-items:center;justify-content:center;height:100%;">
+                            <i class="fas fa-capsules" style="font-size:3rem;color:#4285F4;opacity:0.85;"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <a href="https://www.youtube.com/watch?v=Oubiz1fsEio" target="_blank" class="project-link" title="Demo Video">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="https://github.com/SanskarLoganDev/agentic-cargo-monitor" target="_blank" class="project-link" title="GitHub">
+                                <i class="fas fa-code"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>AgenticTerps — Cold-Chain AI Monitor</h3>
+                        <p>Serverless, event-driven agentic platform on Google Cloud: five microservices detect telemetry anomalies with Claude, plan recoveries via LangChain, and gate actions behind human approval with a BigQuery audit trail.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Google Cloud</span>
+                            <span class="project-tag">Claude AI</span>
+                            <span class="project-tag">Pub/Sub</span>
+                            <span class="project-tag">Terraform</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="featured-cta">
+                <a href="projects.html" class="btn btn-secondary">View all projects <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -150,35 +257,27 @@
             <h2 class="section-title">What I Do</h2>
             <div class="services-grid">
                 <div class="service-card">
-                    <div class="service-icon">
-                        <img src="web/images/services/app.png" alt="Mobile Development">
-                    </div>
-                    <h3>Mobile Development</h3>
-                    <p>Building cross-platform mobile applications with modern frameworks</p>
+                    <div class="service-icon service-icon--fa"><i class="fas fa-cloud"></i></div>
+                    <h3>Cloud-Native Backend</h3>
+                    <p>Serverless and containerized services on AWS, with infrastructure managed as code and CI/CD pipelines</p>
                 </div>
 
                 <div class="service-card">
-                    <div class="service-icon">
-                        <img src="web/images/services/ui.png" alt="UI/UX Design">
-                    </div>
-                    <h3>UI/UX Design</h3>
-                    <p>Creating intuitive and beautiful user interfaces</p>
+                    <div class="service-icon service-icon--fa"><i class="fas fa-diagram-project"></i></div>
+                    <h3>Distributed Systems</h3>
+                    <p>Event-driven architectures with idempotent, exactly-once messaging, CQRS, and event sourcing</p>
                 </div>
 
                 <div class="service-card">
-                    <div class="service-icon">
-                        <img src="web/images/services/rapid.png" alt="Rapid Prototyping">
-                    </div>
-                    <h3>Rapid Prototyping</h3>
-                    <p>Quickly turning ideas into functional prototypes</p>
+                    <div class="service-icon service-icon--fa"><i class="fas fa-robot"></i></div>
+                    <h3>AI-Powered Applications</h3>
+                    <p>LLM-backed products with streaming chat, agentic workflows, and voice pipelines</p>
                 </div>
 
                 <div class="service-card">
-                    <div class="service-icon">
-                        <img src="web/images/services/blog.png" alt="Technical Writing">
-                    </div>
-                    <h3>Technical Writing</h3>
-                    <p>Documenting complex technical concepts clearly</p>
+                    <div class="service-icon service-icon--fa"><i class="fas fa-mobile-screen"></i></div>
+                    <h3>Full-Stack &amp; Mobile</h3>
+                    <p>React, Next.js, and React Native interfaces that ship quickly and run on iOS and Android</p>
                 </div>
             </div>
         </div>
@@ -197,15 +296,7 @@
                         <i class="fas fa-map-marker-alt"></i>
                     </div>
                     <h3>Location</h3>
-                    <p>College Park, MD</p>
-                </a>
-
-                <a href="tel:+12408798960" class="contact-card">
-                    <div class="contact-icon">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <h3>Phone</h3>
-                    <p>+1 (240) 879-8960</p>
+                    <p>Akron, Ohio<br>United States</p>
                 </a>
 
                 <a href="mailto:rohin.vaidya@gmail.com" class="contact-card">
