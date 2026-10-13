@@ -93,8 +93,13 @@ body {
     transition: width 0.3s ease;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
     color: var(--primary-color);
+}
+
+.nav-link.active::after {
+    width: 100%;
 }
 
 .nav-link:hover::after {
@@ -719,6 +724,26 @@ section {
 .service-card p {
     color: var(--text-secondary);
     line-height: 1.6;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    section,
+    .skill-tag,
+    .timeline-item,
+    .service-card,
+    .project-card {
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }
 
 /* Availability badge */

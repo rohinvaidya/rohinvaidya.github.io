@@ -1,142 +1,77 @@
 # Rohin Vaidya - Portfolio Website
 
-A modern, responsive portfolio website built with pure HTML, CSS, and JavaScript. No frameworks required!
+Personal portfolio built with plain HTML, CSS, and JavaScript. No build step or frameworks.
 
-## 🚀 Features
+Live site: https://rohinvaidya.github.io
 
-- **Fully Responsive Design** - Works seamlessly on desktop, tablet, and mobile devices
-- **Modern UI/UX** - Clean, professional design with smooth animations
-- **Fast Loading** - Static HTML for optimal performance
-- **Easy to Customize** - Simple structure, easy to modify
-- **SEO Friendly** - Proper meta tags and semantic HTML
+## Pages
 
-## 📋 Sections
+- `index.html` - Hero, highlight metrics, About, Featured Work, What I Do, Contact
+- `skills.html` - Technical skills by category
+- `experience.html` - Experience timeline (Oracle Financial Services, Connyct, UMD GDSC)
+- `education.html` - Education timeline
+- `projects.html` - Full project list with links
 
-- **Home** - Hero section with introduction and profile image
-- **About** - Professional background and highlights
-- **Skills** - Technical skills organized by category
-- **Experience** - Professional experience timeline
-- **Services** - Areas of expertise
-- **Projects** - Featured projects with descriptions
-- **Contact** - Contact information and social links
+## Features
 
-## 🛠️ Tech Stack
+- Responsive layout with a mobile navigation menu
+- Dark theme by default with a light-mode toggle (preference saved in `localStorage`)
+- Scroll-in animations, disabled automatically for visitors who prefer reduced motion
+- Project cards show hover links on desktop and a visible links row on touch devices
+- Open Graph and canonical tags on every page for link previews
 
-- HTML5
-- CSS3 (with CSS Grid and Flexbox)
-- Vanilla JavaScript
-- Font Awesome Icons
+## Tech Stack
+
+- HTML5, CSS3 (Grid and Flexbox), vanilla JavaScript
+- Font Awesome icons
 - Google Fonts (Poppins)
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 rohinvaidya.github.io/
-├── index.html          # Main HTML file
-├── styles.css          # Stylesheet
-├── script.js           # JavaScript for interactions
+├── index.html
+├── skills.html
+├── experience.html
+├── education.html
+├── projects.html
+├── styles.css
+├── script.js
 ├── web/
-│   ├── images/         # Images and assets
-│   └── fonts/          # Custom fonts
-└── README.md           # This file
+│   └── images/
+│       ├── app/        # favicon and branding
+│       ├── photos/     # profile photo
+│       ├── projects/   # project images (SVG and PNG)
+│       └── services/   # legacy service icons (no longer used)
+└── .github/workflows/static.yml   # GitHub Pages deployment
 ```
 
-## 🚀 Getting Started
+## Local Development
 
-### Local Development
-
-1. Clone the repository:
 ```bash
 git clone https://github.com/rohinvaidya/rohinvaidya.github.io.git
 cd rohinvaidya.github.io
+python3 -m http.server 8000
 ```
 
-2. Open `index.html` in your web browser:
-```bash
-# On macOS
-open index.html
+Then open http://localhost:8000.
 
-# On Linux
-xdg-open index.html
+## Deployment
 
-# On Windows
-start index.html
-```
+Pushing to `main` triggers the GitHub Actions workflow in `.github/workflows/static.yml`, which publishes the site to GitHub Pages.
 
-Or use a local development server:
-```bash
-# Using Python 3
-python -m http.server 8000
+## Customizing
 
-# Using Node.js (http-server)
-npx http-server
-```
+- **Colors:** edit the CSS variables at the top of `styles.css` (`--primary-color: #ff6b35`, `--secondary-color: #ff8c42`, plus the background and text variables). Light mode overrides live under `html.light-mode`.
+- **Projects:** copy an existing `.project-card` block. Links placed inside `.project-overlay` are also shown as a visible links row on touch devices by `script.js`.
+- **Project images:** 600x400 SVGs in `web/images/projects/` that follow the existing dark gradient style.
 
-### Deployment
-
-This portfolio is designed to be deployed on GitHub Pages:
-
-1. Push your changes to the repository
-2. Go to repository Settings → Pages
-3. Select the branch to deploy (usually `main` or `master`)
-4. Your site will be live at `https://rohinvaidya.github.io`
-
-## 🎨 Customization
-
-### Update Personal Information
-
-Edit `index.html` to update:
-- Name and title
-- Bio and description
-- Skills and technologies
-- Work experience
-- Projects
-- Contact information
-
-### Change Colors
-
-Edit the CSS variables in `styles.css`:
-```css
-:root {
-    --primary-color: #6366f1;
-    --secondary-color: #8b5cf6;
-    /* ... other colors ... */
-}
-```
-
-### Add/Remove Sections
-
-Simply add or remove section blocks in `index.html` and update the navigation menu accordingly.
-
-### Update Images
-
-Replace images in the `web/images/` directory with your own:
-- Profile photos: `web/images/photos/`
-- Project images: `web/images/projects/`
-- Service icons: `web/images/services/`
-
-## 📱 Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers
-
-## 🔑 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) file for details
-
-## 🧑 Author
+## Author
 
 **Rohin Vaidya**
 
 - LinkedIn: [linkedin.com/in/rohin-vaidya](https://www.linkedin.com/in/rohin-vaidya)
 - GitHub: [github.com/rohinvaidya](https://github.com/rohinvaidya)
 - Email: rohin.vaidya@gmail.com
-
-## 🌟 Acknowledgments
-
-If you found this portfolio helpful, please give it a star ⭐
 
 Copyright (c) 2026 Rohin Vaidya
