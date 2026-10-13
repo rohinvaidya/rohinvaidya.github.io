@@ -158,6 +158,39 @@ serviceCards.forEach(card => {
     serviceObserver.observe(card);
 });
 
+// Build a visible links row for each project card (hover overlays don't work on touch devices)
+document.querySelectorAll('.project-card').forEach(card => {
+    const links = card.querySelectorAll('.project-overlay a');
+    if (!links.length) return;
+
+    const row = document.createElement('div');
+    row.className = 'project-links';
+
+    links.forEach(link => {
+        const icon = link.querySelector('i');
+        const cls = icon ? icon.className : '';
+        let label = link.getAttribute('title');
+        let iconClass = cls;
+
+        if (!label) {
+            if (cls.includes('fa-apple')) label = 'App Store';
+            else if (cls.includes('fa-youtube')) label = 'Demo';
+            else if (cls.includes('fa-external-link')) label = 'Live Site';
+            else label = 'GitHub';
+        }
+
+        const a = document.createElement('a');
+        a.href = link.href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.innerHTML = `<i class="${iconClass}"></i> ${label}`;
+        row.appendChild(a);
+    });
+
+    const content = card.querySelector('.project-content');
+    if (content) content.appendChild(row);
+});
+
 // Animate project cards
 const projectCards = document.querySelectorAll('.project-card');
 const projectObserver = new IntersectionObserver((entries) => {
