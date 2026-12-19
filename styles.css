@@ -1039,7 +1039,10 @@ section {
 }
 
 .featured-cta {
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
     margin-top: 3rem;
 }
 
