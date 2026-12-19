@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Case study: Agentic Cold-Chain Monitor, a team-built, event-driven agentic AI system on Google Cloud for pharmaceutical cold-chain monitoring, with a deep dive on the telemetry ingestion API.">
+    <meta name="author" content="Rohin Vaidya">
+    <link rel="canonical" href="https://rohinvaidya.github.io/case-study-cold-chain-monitor.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Rohin Vaidya">
+    <meta property="og:title" content="Case Study: Agentic Cold-Chain Monitor">
+    <meta property="og:description" content="An event-driven agentic AI system on Google Cloud that detects cold-chain breaches, drafts recovery plans, and acts only after a human approves.">
+    <meta property="og:url" content="https://rohinvaidya.github.io/case-study-cold-chain-monitor.html">
+    <meta property="og:image" content="https://rohinvaidya.github.io/web/images/projects/cold-chain-monitor.svg">
+    <meta name="twitter:card" content="summary">
+    <script>if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light-mode');</script>
+    <title>Rohin Vaidya | Agentic Cold-Chain Monitor Case Study</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon -->
+    <link rel="icon" href="web/images/app/rv-branding.png" type="image/x-icon">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">Rohin Vaidya</a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="skills.html" class="nav-link">Skills</a></li>
+                <li><a href="experience.html" class="nav-link">Experience</a></li>
+                <li><a href="education.html" class="nav-link">Education</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle light mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Case Study -->
+    <section class="case-study">
+        <div class="container case-container">
+            <a href="projects.html" class="back-link"><i class="fas fa-arrow-left"></i> All projects</a>
+
+            <h1 class="case-title">Agentic Cold-Chain Monitor</h1>
+            <p class="case-lead">
+                A team project from March to April 2026: an event-driven, agentic AI system on Google Cloud that watches
+                pharmaceutical shipments, drafts recovery plans when something goes wrong, and acts only after a person approves.
+                I built the telemetry ingestion API, the front door of the pipeline.
+            </p>
+
+            <div class="project-tags case-tags">
+                <span class="project-tag">Google Cloud</span>
+                <span class="project-tag">Cloud Functions</span>
+                <span class="project-tag">Cloud Run</span>
+                <span class="project-tag">Pub/Sub</span>
+                <span class="project-tag">Firestore</span>
+                <span class="project-tag">BigQuery</span>
+                <span class="project-tag">FastAPI</span>
+                <span class="project-tag">Claude AI</span>
+                <span class="project-tag">LangChain</span>
+                <span class="project-tag">Terraform</span>
+            </div>
+
+            <div class="case-actions">
+                <a href="https://www.youtube.com/watch?v=Oubiz1fsEio" target="_blank" rel="noopener" class="btn btn-primary">
+                    <i class="fab fa-youtube"></i> Watch the demo
+                </a>
+                <a href="https://github.com/SanskarLoganDev/agentic-cargo-monitor" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fab fa-github"></i> View the code
+                </a>
+            </div>
+
+            <img src="web/images/projects/cold-chain-monitor.svg" alt="Agentic Cold-Chain Monitor architecture overview" class="case-hero">
+
+            <h2>Overview</h2>
+            <p>
+                Vaccines and biologics have to stay inside narrow temperature ranges, and a breach can ruin an entire shipment.
+                The system monitors a shipment's temperature, humidity, shock, and flight delays, and decides when a reading is risky.
+                It then plans the response, which includes quarantine, carrier changes, and notifying the hospital, manufacturer, and sender.
+                Because these decisions are high-stakes, a human reviews and approves the plan before anything is sent.
+            </p>
+
+            <h2>How an alert flows through the system</h2>
+            <p>The platform is five services connected by Pub/Sub, so each one can run, fail, and scale on its own.</p>
+            <ol class="case-steps">
+                <li>
+                    <strong>Seed (Service A).</strong> A one-time script reads drug label PDFs, has Claude extract storage thresholds,
+                    validates them with Pydantic, and writes one Firestore document per drug. Those documents are the ground truth for everything else.
+                </li>
+                <li>
+                    <strong>Ingest (Service B, my part).</strong> An HTTP Cloud Function accepts a telemetry reading, validates it, updates the live dashboard state,
+                    and publishes it to the <code>telemetry-stream</code> topic.
+                </li>
+                <li>
+                    <strong>Monitor (Service C).</strong> A FastAPI service on Cloud Run receives each reading by Pub/Sub push, compares it with the drug's thresholds
+                    using Claude, and publishes a risk event to <code>risk-detected</code> when it finds one.
+                </li>
+                <li>
+                    <strong>Plan (Service D).</strong> A LangChain agent using Claude investigates the risk with three tools: alternative carrier lookup from live flight data,
+                    a spoilage calculation, and drafting notifications. It writes a recovery plan to a pending-approval queue with a plain-English rationale for the operator.
+                </li>
+                <li>
+                    <strong>Approve.</strong> The operator reviews the plan in the dashboard. Nothing is sent until they approve it.
+                </li>
+                <li>
+                    <strong>Execute (Service E).</strong> After approval, this service sends the pre-written emails, places a voice call using ElevenLabs speech and Twilio,
+                    writes an audit record to BigQuery, and marks the plan completed.
+                </li>
+            </ol>
+
+            <h2>My part: the telemetry ingestion API</h2>
+            <p>
+                Service B is where every reading enters the system. Its job is to make sure only valid readings for known shipments reach the rest of the pipeline,
+                and to hand them off reliably. For each request it:
+            </p>
+            <ol class="case-steps">
+                <li><strong>Handles CORS</strong> preflight requests, since readings come from a browser-based simulator.</li>
+                <li><strong>Validates</strong> the JSON body with Pydantic: required fields, plausible ranges (temperature from -200 to 60 &deg;C, humidity from 0 to 100%, non-negative shock and excursion minutes), and allowed delay statuses.</li>
+                <li><strong>Checks the shipment exists</strong> in Firestore using a lightweight lookup, and returns 404 if it does not.</li>
+                <li><strong>Updates live state</strong> by merging the latest reading into the shipment document, which the dashboard watches through Firestore listeners.</li>
+                <li><strong>Publishes to Pub/Sub</strong> with the drug ID and source as message attributes, and waits for confirmation (10 second timeout).</li>
+                <li><strong>Acknowledges</strong> with the Pub/Sub message ID, or returns a specific 400, 404, or 500 error.</li>
+            </ol>
+
+            <div class="case-grid">
+                <div class="case-card">
+                    <h3>Validate at the edge</h3>
+                    <p>Bad data is rejected with field-level errors before it can reach the monitoring agent. The schema is deliberately identical to Service C's,
+                    so messages are consumed without any transformation.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> the two schemas must be kept in sync by hand.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Reject unknown shipments</h3>
+                    <p>A reading for a shipment that was never seeded is refused, so phantom IDs cannot pollute the stream or trigger the agents.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> one extra Firestore read per reading.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Acknowledge only after a durable handoff</h3>
+                    <p>The function returns success only after Pub/Sub confirms the message, so a 200 means the reading is in the pipeline.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> caller latency includes the publish round trip, and there is no deduplication, so a client retry can publish a reading twice.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Merge, never overwrite</h3>
+                    <p>Live state is written with a merge into one field, so the thresholds seeded by Service A are never overwritten. GCP clients are created once per instance and reused across warm invocations.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> the dashboard is updated before the publish, so a failed publish can leave it showing a reading the agents never saw.</p>
+                </div>
+            </div>
+
+            <h2>Key system-level choices</h2>
+            <ul class="case-list">
+                <li><strong>Human in the loop.</strong> The agent proposes and the operator approves, so no notification goes out on a model's judgment alone.</li>
+                <li><strong>Events between services.</strong> Pub/Sub push subscriptions connect the stages, so each service can be developed, deployed, and scaled independently.</li>
+                <li><strong>Compliance trail.</strong> Executed plans are written to a BigQuery audit table, designed around traceability expectations for pharmaceutical shipments.</li>
+                <li><strong>Infrastructure as code.</strong> The GCP infrastructure is defined in Terraform.</li>
+            </ul>
+
+            <h2>Limits, stated plainly</h2>
+            <ul class="case-list">
+                <li>Telemetry came from a browser-based simulator, not real sensors, and the system monitors a fixed set of three seeded shipments.</li>
+                <li>The ingestion endpoint is not authenticated. CORS is open by default and is meant to be restricted to the frontend's origin in production.</li>
+                <li>It was a course-style team project and is no longer deployed. The demo video shows it running.</li>
+            </ul>
+
+            <h2>Stack</h2>
+            <div class="case-stack">
+                <div><h4>Google Cloud</h4><p>Cloud Functions, Cloud Run, Pub/Sub, Firestore, BigQuery, Cloud Storage, Terraform</p></div>
+                <div><h4>Services and AI</h4><p>Python, FastAPI, Pydantic, Anthropic Claude, LangChain, ElevenLabs, Twilio</p></div>
+                <div><h4>Frontend</h4><p>Node.js and EJS dashboard with real-time Firestore updates</p></div>
+            </div>
+
+            <div class="case-actions case-footer-actions">
+                <a href="https://github.com/SanskarLoganDev/agentic-cargo-monitor" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fab fa-github"></i> Source on GitHub
+                </a>
+                <a href="projects.html" class="btn btn-secondary">
+                    More projects <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Rohin Vaidya. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/rohin-vaidya/" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/rohinvaidya" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:rohin.vaidya@gmail.com" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

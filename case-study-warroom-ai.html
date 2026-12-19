@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Case study: WarRoom AI, a private realtime incident-investigation workspace with a durable, schema-validated AI pipeline built on Claude, Exa, and ElevenLabs.">
+    <meta name="author" content="Rohin Vaidya">
+    <link rel="canonical" href="https://rohinvaidya.github.io/case-study-warroom-ai.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Rohin Vaidya">
+    <meta property="og:title" content="Case Study: WarRoom AI">
+    <meta property="og:description" content="A private incident-investigation workspace where a durable, schema-validated AI pipeline turns evidence into sourced hypotheses, next steps, and a spoken briefing.">
+    <meta property="og:url" content="https://rohinvaidya.github.io/case-study-warroom-ai.html">
+    <meta property="og:image" content="https://rohinvaidya.github.io/web/images/projects/warroom-ai.svg">
+    <meta name="twitter:card" content="summary">
+    <script>if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light-mode');</script>
+    <title>Rohin Vaidya | WarRoom AI Case Study</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon -->
+    <link rel="icon" href="web/images/app/rv-branding.png" type="image/x-icon">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">Rohin Vaidya</a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="skills.html" class="nav-link">Skills</a></li>
+                <li><a href="experience.html" class="nav-link">Experience</a></li>
+                <li><a href="education.html" class="nav-link">Education</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle light mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Case Study -->
+    <section class="case-study">
+        <div class="container case-container">
+            <a href="projects.html" class="back-link"><i class="fas fa-arrow-left"></i> All projects</a>
+
+            <h1 class="case-title">WarRoom AI</h1>
+            <p class="case-lead">
+                A private, realtime workspace for investigating production incidents. An owner captures evidence,
+                launches a durable AI investigation, and reviews sourced hypotheses, next steps, and a spoken briefing.
+            </p>
+
+            <div class="project-tags case-tags">
+                <span class="project-tag">DeepSpace SDK</span>
+                <span class="project-tag">React</span>
+                <span class="project-tag">TypeScript</span>
+                <span class="project-tag">Claude AI</span>
+                <span class="project-tag">Exa</span>
+                <span class="project-tag">ElevenLabs</span>
+                <span class="project-tag">Zod</span>
+                <span class="project-tag">Vite</span>
+            </div>
+
+            <div class="case-actions">
+                <a href="https://warroom-ai.app.space/" target="_blank" rel="noopener" class="btn btn-primary">
+                    <i class="fas fa-external-link-alt"></i> Live site
+                </a>
+                <a href="https://github.com/rohinvaidya/warroom-ai" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fab fa-github"></i> View the code
+                </a>
+            </div>
+
+            <img src="web/images/projects/warroom-ai.svg" alt="WarRoom AI overview" class="case-hero">
+
+            <h2>Overview</h2>
+            <p>
+                During an incident, evidence is scattered and the first question is always the same: what is the most likely cause,
+                and what should we check next? WarRoom AI gives an incident owner one private room to capture logs and symptoms,
+                then runs an AI investigation that returns ranked hypotheses with confidence and rationale, sources it found,
+                an ordered list of investigation steps, and a short spoken briefing. The owner stays in control: hypotheses are
+                proposals, and an incident can only be resolved after one is confirmed as the root cause.
+            </p>
+            <p>
+                It was built in five days, so the central question was how to make an AI feature dependable rather than impressive
+                in a demo.
+            </p>
+
+            <h2>How an investigation works</h2>
+            <ol class="case-steps">
+                <li>
+                    <strong>Start.</strong> The owner launches an investigation from a server action. It checks that the caller owns the incident,
+                    that the incident is not resolved, that at least one piece of evidence exists, and that no run is already queued or running.
+                    It then creates a run record and enqueues one background job.
+                </li>
+                <li>
+                    <strong>Plan research (8%).</strong> Claude reads the title, service, and evidence and proposes one to three focused web search queries.
+                </li>
+                <li>
+                    <strong>Research (30%).</strong> Each query goes to Exa for the top three results with highlighted excerpts.
+                    Results are de-duplicated by URL and capped at eight sources.
+                </li>
+                <li>
+                    <strong>Analyze (58%).</strong> Claude receives the evidence and the research and returns strict JSON: up to three probable causes,
+                    each with a confidence from 0 to 1, up to six investigation steps, a short update, and a final report.
+                </li>
+                <li>
+                    <strong>Brief (78%).</strong> The update is sent to ElevenLabs to produce a spoken briefing.
+                </li>
+                <li>
+                    <strong>Publish (90% to 100%).</strong> The worker writes sources, hypotheses, steps, the summary, run state, and a timeline event.
+                    Because the browser subscribes to those records, the owner watches progress and results arrive in realtime.
+                </li>
+            </ol>
+
+            <h2>Key design choices</h2>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h3>A fixed pipeline, not a free-form agent</h3>
+                    <p>The investigation always runs the same stages in the same order, and every model output is validated against a schema before it is used.
+                    Progress, retries, and persistence are predictable.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> the system cannot choose arbitrary tools on its own.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Validate, then retry once</h3>
+                    <p>Claude's JSON is parsed and checked with Zod, with length and count limits on every field. If the response is unparseable or invalid, one corrective retry
+                    asks for compact JSON that matches the schema. If that fails too, the run fails with a clear error. Unit tests cover both paths.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> a second model call on bad output, in exchange for never persisting malformed analysis.</p>
+                </div>
+                <div class="case-card">
+                    <h3>Enrichment may fail; analysis may not</h3>
+                    <p>If Exa or ElevenLabs fails, the run records a warning and continues, so useful analysis is not thrown away. A failure of the core analysis marks the run
+                    failed, writes a timeline event, and lets the job queue apply its retry policy.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> a result can be missing sources or audio, so warnings are surfaced to the owner.</p>
+                </div>
+                <div class="case-card">
+                    <h3>The server is the trust boundary</h3>
+                    <p>Records carry an immutable owner id, and the realtime layer enforces owner-only access before reading, writing, or broadcasting.
+                    Server actions run with record-level permissions off, so each one re-checks ownership itself. Owner-funded AI calls are made only from trusted worker code,
+                    never from the browser.</p>
+                    <p class="case-tradeoff"><strong>Trade-off:</strong> every new action has to repeat the ownership check by hand.</p>
+                </div>
+            </div>
+
+            <h2>A bug found in a real run</h2>
+            <p>
+                Testing a real investigation on the deployed app showed an Anthropic response arriving truncated, which broke JSON parsing.
+                That led to the corrective retry described above, which was then redeployed and re-verified.
+            </p>
+
+            <h2>Verification</h2>
+            <ul class="case-list">
+                <li>A 12-test suite passes, including separate authenticated sessions to check that one user cannot reach another's incidents.</li>
+                <li>Unit tests cover the validate-then-retry logic.</li>
+                <li>Type-checking and linting run as part of development.</li>
+                <li>The sign-in flow and a real AI investigation were tested on the deployed app.</li>
+            </ul>
+
+            <h2>Limits, stated plainly</h2>
+            <ul class="case-list">
+                <li>Rooms are private to their creator. Team invitations and collaborator permissions are not implemented.</li>
+                <li>Investigations are owner-funded, so only the app owner can start one.</li>
+                <li>The repository notes that a Gemini integration was not available in the platform's integration catalog, so it is not claimed.</li>
+            </ul>
+
+            <h2>Stack</h2>
+            <div class="case-stack">
+                <div><h4>Platform</h4><p>DeepSpace SDK: auth, realtime record rooms, server actions, durable background jobs</p></div>
+                <div><h4>AI and research</h4><p>Anthropic Claude for planning and analysis, Exa for web research, ElevenLabs for speech</p></div>
+                <div><h4>App</h4><p>React, TypeScript, Vite, Zod for validation, Vitest and Playwright for tests</p></div>
+            </div>
+
+            <div class="case-actions case-footer-actions">
+                <a href="https://github.com/rohinvaidya/warroom-ai" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fab fa-github"></i> Source on GitHub
+                </a>
+                <a href="projects.html" class="btn btn-secondary">
+                    More projects <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Rohin Vaidya. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/rohin-vaidya/" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/rohinvaidya" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:rohin.vaidya@gmail.com" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

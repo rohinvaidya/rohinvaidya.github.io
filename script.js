@@ -256,7 +256,8 @@ projectCards.forEach(card => {
 const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 navLinks.forEach(link => {
     link.classList.remove('active');
-    if (link.getAttribute('href') === currentPage) {
+    const isCaseStudyPage = currentPage.startsWith('case-study-') && link.getAttribute('href') === 'case-studies.html';
+    if (link.getAttribute('href') === currentPage || isCaseStudyPage) {
         link.classList.add('active');
     }
 });

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Case studies by Rohin Vaidya: how serverless, event-driven, and agentic AI systems were designed, with the trade-offs behind each choice.">
+    <meta name="author" content="Rohin Vaidya">
+    <link rel="canonical" href="https://rohinvaidya.github.io/case-studies.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rohin Vaidya">
+    <meta property="og:title" content="Rohin Vaidya | Case Studies">
+    <meta property="og:description" content="Design write-ups for serverless, event-driven, and agentic AI projects.">
+    <meta property="og:url" content="https://rohinvaidya.github.io/case-studies.html">
+    <meta name="twitter:card" content="summary">
+    <script>if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light-mode');</script>
+    <title>Rohin Vaidya | Case Studies</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon -->
+    <link rel="icon" href="web/images/app/rv-branding.png" type="image/x-icon">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">Rohin Vaidya</a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="skills.html" class="nav-link">Skills</a></li>
+                <li><a href="experience.html" class="nav-link">Experience</a></li>
+                <li><a href="education.html" class="nav-link">Education</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle light mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Case Studies -->
+    <section class="case-study">
+        <div class="container case-container">
+            <h1 class="case-title">Case Studies</h1>
+            <p class="case-lead">
+                Longer write-ups of how selected projects were designed: the architecture, the choices made, and what each one cost.
+            </p>
+            <div class="article-list">
+
+                <article class="article-card">
+                    <a href="case-study-terrapin.html" class="article-thumb" tabindex="-1" aria-hidden="true">
+                        <img src="web/images/projects/terrapin.svg" alt="" loading="lazy">
+                    </a>
+                    <div class="article-body">
+                        <p class="article-meta">Team project &middot; AWS</p>
+                        <h3><a href="case-study-terrapin.html">Terrapin Events Management System</a></h3>
+                        <p class="article-summary">How a serverless event platform for the UMD community splits reads and writes with CQRS, connects services through EventBridge, and serves every access pattern from a single-table DynamoDB design.</p>
+                        <div class="project-tags"><span class="project-tag">AWS Lambda</span><span class="project-tag">AppSync</span><span class="project-tag">DynamoDB</span><span class="project-tag">EventBridge</span></div>
+                        <a href="case-study-terrapin.html" class="article-link">Read the case study <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <a href="case-study-cold-chain-monitor.html" class="article-thumb" tabindex="-1" aria-hidden="true">
+                        <img src="web/images/projects/cold-chain-monitor.svg" alt="" loading="lazy">
+                    </a>
+                    <div class="article-body">
+                        <p class="article-meta">Team project &middot; Google Cloud</p>
+                        <h3><a href="case-study-cold-chain-monitor.html">Agentic Cold-Chain Monitor</a></h3>
+                        <p class="article-summary">An event-driven agentic system that detects pharmaceutical cold-chain breaches and drafts recovery plans, acting only after a human approves. Includes a deep dive on the telemetry ingestion API I built.</p>
+                        <div class="project-tags"><span class="project-tag">Pub/Sub</span><span class="project-tag">Cloud Run</span><span class="project-tag">Claude AI</span><span class="project-tag">Firestore</span></div>
+                        <a href="case-study-cold-chain-monitor.html" class="article-link">Read the case study <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <a href="case-study-warroom-ai.html" class="article-thumb" tabindex="-1" aria-hidden="true">
+                        <img src="web/images/projects/warroom-ai.svg" alt="" loading="lazy">
+                    </a>
+                    <div class="article-body">
+                        <p class="article-meta">Personal project &middot; Five-day build</p>
+                        <h3><a href="case-study-warroom-ai.html">WarRoom AI</a></h3>
+                        <p class="article-summary">Why an incident-investigation tool uses a fixed, schema-validated AI pipeline instead of a free-form agent, and how it handles malformed model output, partial failures, and owner-only access.</p>
+                        <div class="project-tags"><span class="project-tag">Claude AI</span><span class="project-tag">Exa</span><span class="project-tag">ElevenLabs</span><span class="project-tag">TypeScript</span></div>
+                        <a href="case-study-warroom-ai.html" class="article-link">Read the case study <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <a href="case-study-trashlator.html" class="article-thumb" tabindex="-1" aria-hidden="true">
+                        <img src="web/images/projects/trashlator.webp" alt="" loading="lazy">
+                    </a>
+                    <div class="article-body">
+                        <p class="article-meta">Hackathon &middot; Bitcamp 2026</p>
+                        <h3><a href="case-study-trashlator.html">Trashlator</a></h3>
+                        <p class="article-summary">A real-time voice filter that rewrites gamers' trash talk in character voices, with a provider-agnostic LLM layer, one pipeline shared by a web app and a Discord bot, and the bugs fixed along the way.</p>
+                        <div class="project-tags"><span class="project-tag">FastAPI</span><span class="project-tag">Deepgram</span><span class="project-tag">ElevenLabs</span><span class="project-tag">Discord.py</span></div>
+                        <a href="case-study-trashlator.html" class="article-link">Read the case study <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Rohin Vaidya. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/rohin-vaidya/" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/rohinvaidya" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:rohin.vaidya@gmail.com" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

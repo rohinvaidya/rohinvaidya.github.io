@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Case study: Trashlator, a real-time AI voice filter for gamers built at Bitcamp 2026 with a provider-agnostic LLM layer, ElevenLabs voices, and a Discord bot.">
+    <meta name="author" content="Rohin Vaidya">
+    <link rel="canonical" href="https://rohinvaidya.github.io/case-study-trashlator.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Rohin Vaidya">
+    <meta property="og:title" content="Case Study: Trashlator">
+    <meta property="og:description" content="A real-time AI voice filter for gamers: speech in, character-voiced speech out, on the web and in Discord voice channels.">
+    <meta property="og:url" content="https://rohinvaidya.github.io/case-study-trashlator.html">
+    <meta property="og:image" content="https://rohinvaidya.github.io/web/images/projects/trashlator.webp">
+    <meta name="twitter:card" content="summary">
+    <script>if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light-mode');</script>
+    <title>Rohin Vaidya | Trashlator Case Study</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icon -->
+    <link rel="icon" href="web/images/app/rv-branding.png" type="image/x-icon">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">Rohin Vaidya</a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="skills.html" class="nav-link">Skills</a></li>
+                <li><a href="experience.html" class="nav-link">Experience</a></li>
+                <li><a href="education.html" class="nav-link">Education</a></li>
+                <li><a href="projects.html" class="nav-link">Projects</a></li>
+                <li><a href="case-studies.html" class="nav-link">Case Studies</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle light mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Case Study -->
+    <section class="case-study">
+        <div class="container case-container">
+            <a href="projects.html" class="back-link"><i class="fas fa-arrow-left"></i> All projects</a>
+
+            <h1 class="case-title">Trashlator</h1>
+            <p class="case-lead">
+                A real-time AI voice filter for gamers. Speak your trash talk, and it comes back in the voice of a character
+                like Shakespeare, Yoda, or a Texas grandma. Built with Sanskar Vidyarthi at Bitcamp 2026.
+            </p>
+
+            <div class="project-tags case-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">Vite</span>
+                <span class="project-tag">FastAPI</span>
+                <span class="project-tag">Claude AI</span>
+                <span class="project-tag">Gemini</span>
+                <span class="project-tag">ElevenLabs</span>
+                <span class="project-tag">Deepgram</span>
+                <span class="project-tag">Discord.py</span>
+            </div>
+
+            <div class="case-actions">
+                <a href="https://github.com/rohinvaidya/trash-talk-translator" target="_blank" rel="noopener" class="btn btn-primary">
+                    <i class="fab fa-github"></i> View the code
+                </a>
+            </div>
+
+            <img src="web/images/projects/trashlator.webp" alt="Trashlator web app" class="case-hero">
+
+            <h2>Overview</h2>
+            <p>
+                Trash talk in games tends to be either toxic or too bland to land. Trashlator keeps the energy and removes the harm:
+                the insult still comes through, but as a line from Yoda or Deadpool, so it gets a laugh instead of starting a fight.
+                It works as a web app and as a Discord bot that brings the same effect into live voice channels.
+            </p>
+
+            <h2>How it works</h2>
+            <ol class="case-steps">
+                <li>
+                    <strong>Capture.</strong> On the web, a push-to-talk button uses the browser's Web Speech API to turn speech into text.
+                    In Discord, the bot listens to a voice channel and transcribes with Deepgram.
+                </li>
+                <li>
+                    <strong>Translate.</strong> A FastAPI backend sends the text to an LLM with the chosen character's prompt. The model is Claude or Gemini,
+                    selected by a single environment variable.
+                </li>
+                <li>
+                    <strong>Speak.</strong> ElevenLabs turns the rewritten line into audio using a voice profile for that character.
+                </li>
+                <li>
+                    <strong>Play.</strong> The audio streams back to the browser, or plays into the Discord voice channel, where a teammate can trigger an in-character roast from a soundboard.
+                </li>
+            </ol>
+            <p>
+                The project write-up reports that the whole loop, from microphone to playback, runs in under two seconds in most cases. No benchmark figures were published,
+                so treat that as an observed target rather than a measured guarantee.
+            </p>
+
+            <h2>Key design choices</h2>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h3>Provider-agnostic LLM layer</h3>
+                    <p>Translation goes through one interface that routes to Claude or Gemini based on an <code>AI_PROVIDER</code> setting.
+                    The team ran Claude during the hackathon with Gemini available as a fallback.</p>
+                    <p class="case-tradeoff"><strong>Lesson:</strong> shared, provider-neutral infrastructure made switching models a configuration change.</p>
+                </div>
+                <div class="case-card">
+                    <h3>One pipeline, two front ends</h3>
+                    <p>The Discord bot reuses the web app's translation and text-to-speech pipeline, so a new character or fix lands in both places at once.</p>
+                    <p class="case-tradeoff"><strong>Lesson:</strong> the only parts that differ are the input (browser speech vs. Deepgram) and the output (stream vs. voice channel).</p>
+                </div>
+                <div class="case-card">
+                    <h3>Personalities as data</h3>
+                    <p>Each character is a prompt in a shared <code>prompts.json</code>, with rules on tone, word limits, and what to avoid, plus its own ElevenLabs voice profile.</p>
+                    <p class="case-tradeoff"><strong>Lesson:</strong> the "what to avoid" rules mattered most. Early Shakespeare output was overwrought and early Geralt output was melodramatic.</p>
+                </div>
+            </div>
+
+            <h2>Problems solved along the way</h2>
+            <ul class="case-list">
+                <li><strong>Silent audio drops in Discord.</strong> If the bot joined a channel before the <code>/listen</code> command, it missed the speaking events that map users to audio streams and silently dropped their audio. The fix was to force a rejoin on every <code>/listen</code>.</li>
+                <li><strong>Custom domain blocked by CORS.</strong> Only one origin was whitelisted. The backend now reads a comma-separated <code>ALLOWED_ORIGINS</code> list.</li>
+                <li><strong>Browser differences.</strong> Web Speech API behavior varies across Chrome, Safari, and Firefox, and ElevenLabs audio object URLs need to be released to avoid memory leaks.</li>
+            </ul>
+
+            <h2>What's next</h2>
+            <p>
+                More characters chosen by community vote, multiplayer sessions where each player picks a character, Twitch channel-point roasts,
+                a native mobile app, and user-defined custom personalities.
+            </p>
+
+            <h2>Stack</h2>
+            <div class="case-stack">
+                <div><h4>Frontend</h4><p>React, Vite, Web Speech API for push-to-talk input</p></div>
+                <div><h4>Backend and AI</h4><p>FastAPI, Anthropic Claude and Google Gemini behind one interface, Deepgram transcription, ElevenLabs text-to-speech</p></div>
+                <div><h4>Bot and hosting</h4><p>discord.py voice bot, Render for the web app and API</p></div>
+            </div>
+
+            <div class="case-actions case-footer-actions">
+                <a href="https://github.com/rohinvaidya/trash-talk-translator" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fab fa-github"></i> Source on GitHub
+                </a>
+                <a href="projects.html" class="btn btn-secondary">
+                    More projects <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Rohin Vaidya. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/rohin-vaidya/" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/rohinvaidya" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:rohin.vaidya@gmail.com" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
